@@ -1,13 +1,16 @@
 ---
 title: "When Your Neighbors Are Wrong, Listening to Them Makes You Worse"
 date: 2026-03-31
+lastmod: 2026-11-30
 draft: false
-summary: "A cost-sensitive neighborhood aggregation method for GNNs that routes neighbors by similarity — and what its failures reveal about two fundamentally different kinds of heterophily."
+summary: "A graph neural network layer that routes neighbors by how different they look, the tidy story we told about why it worked, and what we found when we went back and checked it."
 ---
 
 When you average information from your neighbors, and your neighbors are mostly wrong, you get worse — not better.
 
-That sentence sounds obvious when you read it. But an entire class of machine learning models does exactly this, billions of times per second, on some of the most important data structures in computer science. This post is about what happens when we tried to fix that, where it worked, and — honestly — where it didn't.
+That sentence sounds obvious when you read it. But an entire class of machine learning models does exactly this, billions of times per second, on some of the most important data structures in computer science. This post is about what happened when we tried to fix that, what looked like a success, and what we found when we went back and checked our own explanation.
+
+*Updated November 2026: an earlier version of this post, and of the paper, claimed that our method works as a diagnostic for the kind of graph you have. That claim did not survive a re-check, and this version says why.*
 
 ## What Are Graph Neural Networks?
 
@@ -38,38 +41,48 @@ Based on this cost, each neighbor's message gets **soft-routed** into one of two
 
 A learned **gate** then decides, for each node, how much to trust each channel versus its own features. On a heterophilous graph, the model can learn to down-weight the concordant channel (few useful same-class neighbors) and up-weight its own features or the separately-processed discordant signal.
 
+The picture below shows what we hoped for: where a standard method treats all different-class neighbors alike, CSNA would tell the helpful ones from the harmful ones.
+
 ![Toy example](/images/blog/csna-toy-example.png)
 
-## Where It Worked — and Where It Didn't
+## What the Numbers Looked Like
 
-We tested CSNA on six standard heterophily benchmarks, comparing against seven baselines including GCN, GAT, GraphSAGE, MLP, and several methods specifically designed for heterophily (H2GCN, GPRGNN, ACM-GNN).
+We tested CSNA on six standard heterophily benchmarks, comparing against seven baselines including GCN, GAT, GraphSAGE, MLP, and several methods specifically designed for heterophily (H2GCN, GPRGNN, ACM-GNN). All methods were tuned over the same hyperparameter grid.
 
-**The wins.** On the adversarial-heterophily datasets, CSNA was competitive with the best methods. It achieved the highest accuracy on Cornell (72.7%) and was statistically tied for first on Actor (35.7% vs. GPRGNN's 36.0% — within one standard deviation). On Texas (77.0%) and Wisconsin (79.6%), it was within a few points of the best. All methods were tuned over the same hyperparameter grid for a fair comparison.
+**Four datasets looked like wins.** On Texas, Wisconsin, Cornell and Actor, where averaging your neighbors hurts, CSNA had the highest accuracy on Cornell (72.7%) and was a close second on Actor (35.7% vs. GPRGNN's 36.0%). On Texas (77.0%) and Wisconsin (79.6%) it was 4 to 5 points behind the best method.
 
-**The failures.** On Chameleon and Squirrel, CSNA scored 54.6% and 37.8% respectively — well below plain GCN, which hit 67.3% and 53.4%. This was not just our method failing; *every* heterophily-specific method (H2GCN, GPRGNN, ACM-GNN) also lost to GCN on these two datasets.
+**Two were clear losses.** On Chameleon and Squirrel, CSNA scored 54.6% and 37.8%, far below plain GCN at 67.3% and 53.4%.
 
-## The Failure Is the Finding
+## The Story We Told First
 
-Why does CSNA fail on Chameleon and Squirrel? Because there are two fundamentally different kinds of heterophily, and our method only handles one.
+That split suggested a tidy explanation. There seem to be two kinds of heterophily. In the **adversarial** kind (Texas, Cornell), different-class neighbors mislead you. In the **informative** kind (Chameleon, Squirrel), having different-class neighbors is itself a clue, and a method that filters them throws the clue away. We concluded that CSNA's cost function separates good edges from bad ones in the first case and not in the second, so the cost function could tell you which kind of graph you have. The first version of the paper said so.
 
-**Adversarial heterophily** is when your different-class neighbors are genuinely misleading. Their features look nothing like yours, and averaging them in corrupts your signal. On datasets like Cornell and Texas (small university webpage networks), this is the dominant pattern. CSNA handles this well — it identifies misleading neighbors by cost and routes them away from the main aggregation.
+## What We Found When We Checked
 
-**Informative heterophily** is when being connected to different-class neighbors *is itself a useful signal*. On Chameleon and Squirrel (Wikipedia article networks), the pattern of which classes your neighbors belong to is highly informative, even though those neighbors have different labels. A node surrounded by class B and class C neighbors might reliably be class A — not because B and C features help, but because the *structure* of having B and C neighbors is the clue. Standard GCN captures this structural information through its aggregation. CSNA, by trying to separate and re-route different-looking neighbors, actually disrupts the structural signal that makes these datasets learnable.
+Months later we went back to verify the numbers behind that claim. Three things did not hold up.
 
-This distinction — adversarial vs. informative heterophily — is not new to our paper, but our results make it concrete. If a cost-sensitive routing method helps on your dataset, your heterophily is probably adversarial. If it hurts, the heterophily is probably informative, and you should use a method that preserves structural patterns rather than filtering them.
+**CSNA was mostly winning by ignoring the graph.** On the four "winning" datasets, CSNA beats a plain MLP by at most 0.7 points. Its large gains over GCN there (8 to 29 points) are the same gains an MLP gets (8 to 33 points). The gate inside the model tells the same story: on those datasets it usually puts most of its weight on the node's own features.
+
+**The separation we measured was an artifact.** We had measured how well the cost function separates same-class from different-class edges, and the scores looked excellent. But the measurement included self-loops, the edge from each node to itself, which is same-class by definition and always gets the best possible score. On small graphs, self-loops outnumber the real same-class edges. Without them, the score (an AUC, where 0.5 is a coin flip) is between 0.52 and 0.73, and it does not differ between the two kinds of datasets: Cornell and Chameleon both get 0.57.
+
+**The design could not route sharply anyway.** Because of how the weights are normalized, the cost can raise or lower a neighbor's weight by a factor of at most 1.65, however different the neighbor looks. Our own theory says that on a graph like Texas you would need about 2.5.
+
+We also found that the paper described a training term that the reported experiments had not used. The revised paper describes what was actually run.
+
+So the honest answer to the question in the paper's title, "When does per-edge routing help?", is: on these benchmarks, and in this form, we found no evidence that it does.
 
 ## What We Learned
 
-Three takeaways from this work:
+1. **Compare against the baseline that ignores your idea.** Our method looked good next to other graph methods. Next to an MLP, which never looks at the graph, the advantage disappeared. That comparison was in our own table the whole time.
 
-1. **Not all heterophily is the same.** The label "heterophilous graph" hides a crucial distinction. Methods that assume different-class neighbors are harmful will fail when those neighbors are informative. The field needs better ways to characterize *what kind* of heterophily a graph exhibits before choosing a method.
+2. **Measure the mechanism, not only the accuracy.** The accuracy numbers were right. The explanation for them was wrong, and only a direct measurement of what the cost function does to edges showed it. When you measure something about edges, check what is in your edge list.
 
-2. **Honest failure analysis is underrated.** Reporting where and why CSNA fails told us more about the problem than the wins did. The two failing datasets are exactly where the entire "route-by-similarity" paradigm breaks down.
+3. **Not all heterophily is the same, but we cannot tell you which kind you have.** GCN loses to an MLP by 8 to 33 points on four of these graphs and beats it by 15 to 19 on the other two. That difference is real, and the simplest way to see it is the one we already used: train both and compare.
 
-3. **Simple mechanisms can be diagnostic tools.** The cost function's ability (or inability) to separate edge types serves as a diagnostic for the heterophily regime — revealing what kind of graph you're dealing with before committing to an architecture.
+A sharper version of per-edge routing, one whose weights are not capped, might still help. We have not tested it.
 
 ---
 
-*"Cost-Sensitive Neighborhood Aggregation for Heterophilous Graphs: When Does Per-Edge Routing Help?" by Eyal Weiss, Technion. arXiv preprint [arXiv:2603.24291](https://arxiv.org/abs/2603.24291), 2026.*
+*"Cost-Sensitive Neighborhood Aggregation for Heterophilous Graphs: When Does Per-Edge Routing Help?" by Eyal Weiss. [arXiv:2603.24291](https://arxiv.org/abs/2603.24291).*
 
 *Code and data: [github.com/eyal-weiss/CSNA-public](https://github.com/eyal-weiss/CSNA-public)*
