@@ -57,6 +57,9 @@
 \newcommand{\org}[1]{\textbf{#1}}
 \newcommand{\role}[1]{\textit{#1}}
 
+% Keep the build date and the TeX banner out of the PDF metadata
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=-1
+
 \begin{document}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Header
@@ -133,7 +136,7 @@ Artificial intelligence, robotics, heuristic search, automated planning, motion 
 \section{Journal Publications}
 \begin{pubs}
   \item Y. Sherma, \me, H. Peer and O. Salzman, ``From Agent Centric to Obstacle Centric Planning: A Makespan-Optimal Algorithm for the Multi-Agent Warehouse Rearrangement Problem'', \emph{Artificial Intelligence}, accepted, 2026. Extended version of the SoCS 2025 Best Paper.
-  \item H. Peer, \me, R. Alterovitz and O. Salzman, ``\href{https://doi.org/10.1109/LRA.2026.3741789}{Generalizing Multi-Objective Search via Objective-Aggregation Functions}'', \emph{IEEE Robotics and Automation Letters (RA-L)}, early access, 2026.
+  \item H. Peer, \me, R. Alterovitz and O. Salzman, ``\href{https://doi.org/10.1109/LRA.2026.3741789}{Generalizing Multi-Objective Search via Objective-Aggregation Functions}'', \emph{IEEE Robotics and Automation Letters (RA-L)}, 11(12):13733--13740, 2026.
   \item \me\ and M. Margaliot, ``\href{https://doi.org/10.1016/j.automatica.2020.109358}{A Generalization of Linear Positive Systems with Applications to Nonlinear Systems: Invariant Sets and the Poincar\'e--Bendixson Property}'', \emph{Automatica}, 123, 109358, 2021.
   \item \me\ and M. Margaliot, ``\href{https://doi.org/10.1109/LCSYS.2020.2999870}{Is My System of ODEs k-Cooperative?}'', \emph{IEEE Control Systems Letters}, 5(1):73--78, 2021.
   \item \me\ and M. Margaliot, ``\href{https://doi.org/10.1109/TAC.2018.2882154}{A Polynomial-Time Algorithm for Solving the Minimal Observability Problem in Conjunctive Boolean Networks}'', \emph{IEEE Transactions on Automatic Control}, 64(7):2727--2736, 2019.
@@ -162,6 +165,15 @@ Artificial intelligence, robotics, heuristic search, automated planning, motion 
   \item \me\ and G. A. Kaminka, ``Position Paper: Online Modeling for Offline Planning'', \emph{ICAPS'22 Workshop on Reliable Data-Driven Planning and Scheduling (RDDPS)}, 2022.
 \end{pubs}
 
+\section{Preprints}
+\begin{pubs}
+  \item \me, ``\href{https://arxiv.org/abs/2612.11252}{miniREM: A Few-Pass EM Algorithm for Gaussian Mixtures}'', arXiv:2612.11252, 2026.
+  \item \me, Y. Harpaz, L. Salem and O. Salzman, ``\href{https://arxiv.org/abs/2612.03681}{A Principled Methodology for Motion Planning of Novel Robots: A Case Study on the Multi-Stable Robot}'', arXiv:2612.03681, 2026.
+  \item \me, ``\href{https://arxiv.org/abs/2611.36708}{Revive What Pays: Evidence-Weighted Net-Gain Revival for Mini-Batch k-Means}'', arXiv:2611.36708, 2026.
+  \item \me, ``\href{https://arxiv.org/abs/2611.18238}{Small Is Not Dead: Distance-Aware Cluster Revival for e-means}'', arXiv:2611.18238, 2026.
+  \item \me, ``\href{https://arxiv.org/abs/2603.24291}{Cost-Sensitive Neighborhood Aggregation for Heterophilous Graphs: When Does Per-Edge Routing Help?}'', arXiv:2603.24291, 2026.
+\end{pubs}
+
 \section{Invited Talks}
 \begin{datedlist}
 \bitem{Search-based Planning Laboratory (SBPL), Carnegie Mellon University}{May 2025}
@@ -177,8 +189,7 @@ Artificial intelligence, robotics, heuristic search, automated planning, motion 
   \item \href{https://github.com/yi213-robotic/MEET}{MEET} -- bidirectional search (IJCAI 2025); being integrated into \href{https://ompl.kavrakilab.org/}{OMPL}
   \item \href{https://github.com/CRL-Technion/wh-rearrangement}{Warehouse Rearrangement} -- reference implementation (SoCS 2025)
   \item \href{https://github.com/dgnad/numeric-fast-downward}{Numeric Fast Downward} -- numeric pattern-database heuristics (AAAI 2025)
-  \item \href{https://github.com/eyal-weiss/CSNA-public}{CSNA} -- cost-sensitive neighborhood aggregation for graph neural networks (\href{https://arxiv.org/abs/2603.24291}{arXiv 2026})
-  \item \href{https://github.com/eyal-weiss/emeans-distance-revival}{e-means distance-aware revival} -- distance-aware cluster revival for e-means clustering in FAISS (\href{https://arxiv.org/abs/2611.18238}{arXiv 2026})
+  \item Code for the preprints above: \href{https://github.com/eyal-weiss/minirem}{miniREM}, \href{https://github.com/eyal-weiss/emeans-net-gain-revival}{e-means net-gain revival}, \href{https://github.com/eyal-weiss/emeans-distance-revival}{e-means distance-aware revival}, \href{https://github.com/eyal-weiss/CSNA-public}{CSNA}
 \end{itemize}
 
 \section{Service}

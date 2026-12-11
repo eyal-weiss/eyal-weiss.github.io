@@ -2,7 +2,7 @@
 title: "Selected Publications"
 layout: "single"
 url: "/publications/"
-summary: "Selected publications by Eyal Weiss on heuristic search, AI planning, motion planning, multi-agent planning and control theory, with step-by-step technical companions."
+summary: "Selected publications by Eyal Weiss on heuristic search, AI planning, motion planning, multi-agent planning, machine learning and control theory, with step-by-step technical companions."
 ShowToc: true
 TocOpen: true
 ---
@@ -41,6 +41,10 @@ D. Gnad, L. Alon, **E. Weiss**, A. Shleyfman — *AAAI 2025*
 
 ## Motion Planning & Robotics
 
+[A Principled Methodology for Motion Planning of Novel Robots: A Case Study on the Multi-Stable Robot](https://arxiv.org/abs/2612.03681)
+**E. Weiss**, Y. Harpaz, L. Salem, O. Salzman — *arXiv preprint, 2026*
+`motion planning` `soft robots` `heuristic search`
+
 [Generalizing Multi-Objective Search via Objective-Aggregation Functions](https://doi.org/10.1109/LRA.2026.3741789) · [arXiv](https://arxiv.org/abs/2509.22085) · [Technical Companion (PDF)](/companions/multi_objective_search_companion.pdf)
 H. Peer, **E. Weiss**, R. Alterovitz, O. Salzman — *IEEE Robotics and Automation Letters, 2026*
 `multi-objective search` `objective aggregation` `robotics planning`
@@ -50,6 +54,24 @@ H. Peer, **E. Weiss**, R. Alterovitz, O. Salzman — *IEEE Robotics and Automati
 [From Agent Centric to Obstacle Centric Planning: A Makespan-Optimal Algorithm for the Multi-Agent Warehouse Rearrangement Problem](https://ojs.aaai.org/index.php/SOCS/article/view/35985/38140) · [Technical Companion (PDF)](/companions/agent_to_obstacle_planning_companion.pdf) 🏆 Best Paper Award
 Y. Sherma, **E. Weiss**, O. Salzman — *SoCS 2025*; extended version, with H. Peer, accepted to *Artificial Intelligence (AIJ)*
 `multi-agent planning` `warehouse rearrangement` `makespan optimization`
+
+## Machine Learning
+
+[miniREM: a few-pass EM algorithm for Gaussian mixtures](https://arxiv.org/abs/2612.11252) · [Code](https://github.com/eyal-weiss/minirem)
+**E. Weiss** — *arXiv preprint, 2026*
+`Gaussian mixture models` `expectation-maximization` `mini-batch algorithms`
+
+[Revive What Pays: Evidence-Weighted Net-Gain Revival for Mini-Batch k-Means](https://arxiv.org/abs/2611.36708) · [Code](https://github.com/eyal-weiss/emeans-net-gain-revival)
+**E. Weiss** — *arXiv preprint, 2026*
+`k-means` `e-means` `decision under uncertainty`
+
+[Small Is Not Dead: Distance-Aware Cluster Revival for e-means](https://arxiv.org/abs/2611.18238) · [Code](https://github.com/eyal-weiss/emeans-distance-revival)
+**E. Weiss** — *arXiv preprint, 2026*
+`k-means` `e-means` `cluster revival`
+
+[Cost-Sensitive Neighborhood Aggregation for Heterophilous Graphs: When Does Per-Edge Routing Help?](https://arxiv.org/abs/2603.24291) · [Code](https://github.com/eyal-weiss/CSNA-public)
+**E. Weiss** — *arXiv preprint, 2026*
+`graph neural networks` `heterophily` `per-edge routing`
 
 ## Control Theory & Dynamical Systems
 
