@@ -41,7 +41,7 @@ D. Gnad, L. Alon, **E. Weiss**, A. Shleyfman — *AAAI 2025*
 
 ## Motion Planning & Robotics
 
-[A Principled Methodology for Motion Planning of Novel Robots: A Case Study on the Multi-Stable Robot](https://arxiv.org/abs/2612.03681)
+[A Principled Methodology for Motion Planning of Novel Robots: A Case Study on the Multi-Stable Robot](https://arxiv.org/abs/2612.03681) · [Code](https://github.com/eyal-weiss/MSR_public)
 **E. Weiss**, Y. Harpaz, L. Salem, O. Salzman — *arXiv preprint, 2026*
 `motion planning` `soft robots` `heuristic search`
 

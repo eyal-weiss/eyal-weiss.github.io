@@ -2,9 +2,11 @@
 title: "Software"
 layout: "single"
 url: "/software/"
-summary: "Open-source code from Eyal Weiss's research: planners, search algorithms, clustering, multi-agent warehouse rearrangement and Wonderlattice."
+summary: "Open-source code from Eyal Weiss's research: planners, search algorithms, motion planning for the Multi-Stable Robot, clustering, multi-agent warehouse rearrangement and Wonderlattice."
 ShowToc: false
 ---
+
+**Multi-Stable Robot (MSR) Motion Planning** — The code for our new [arXiv paper](https://arxiv.org/abs/2612.03681), about motion planning for the Multi-Stable Robot (a snake-like robot built from bistable elements and driven by a single pneumatic actuator), is available [here](https://github.com/eyal-weiss/MSR_public). It includes C++ and Python planners, a GUI for visualization, and the experiment scripts and results for reproducing the paper.
 
 **miniREM** — The code for my new [arXiv paper](https://arxiv.org/abs/2612.11252), about fitting Gaussian mixture models with the EM algorithm in a few passes over the data, is available [here](https://github.com/eyal-weiss/minirem). It includes the experimental protocol and the run records for reproducing the paper, and is archived on [Zenodo](https://doi.org/10.5281/zenodo.24986274).
 
