@@ -55,6 +55,10 @@ H. Peer, **E. Weiss**, R. Alterovitz, O. Salzman — *IEEE Robotics and Automati
 
 ## Multi-Agent Systems
 
+Refit: LLM-Driven Adaptation of MAPF Algorithms to New Agent Models · [Code](https://github.com/eyal-weiss/refit)
+**E. Weiss**, Y. Zhang, P. Huang, H. Jiang, J. Li — *WoMAPF Workshop, AAAI 2027 (to appear)*
+`multi-agent path finding` `large language models` `automated algorithm design`
+
 [From Agent Centric to Obstacle Centric Planning: A Makespan-Optimal Algorithm for the Multi-Agent Warehouse Rearrangement Problem](https://ojs.aaai.org/index.php/SOCS/article/view/35985/38140) · [Technical Companion (PDF)](/companions/agent_to_obstacle_planning_companion.pdf) 🏆 Best Paper Award
 Y. Sherma, **E. Weiss**, O. Salzman — *SoCS 2025*; extended version, with H. Peer, accepted to *Artificial Intelligence (AIJ)*
 `multi-agent planning` `warehouse rearrangement` `makespan optimization`

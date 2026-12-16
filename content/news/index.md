@@ -8,6 +8,8 @@ ShowToc: false
 
 **News: announcements and ongoing projects**
 
+- Our paper *"Refit: LLM-Driven Adaptation of MAPF Algorithms to New Agent Models"* (with Y. Zhang, P. Huang, H. Jiang and J. Li) was accepted to the **[8th International Workshop on Multi-Agent Path Finding (WoMAPF)](https://wo-mapf.github.io/aaai27)** at AAAI 2027 🎉 Refit is a tool that automatically adapts MAPF algorithms to large-agent settings, using an evolutionary search loop over an LLM that repeatedly suggests informed algorithmic modifications based on progress measured on MAPF evaluations. The code is on [GitHub](https://github.com/eyal-weiss/refit).
+
 - New arXiv preprint 🎉 *"Asymptotically Optimal Sampling-Based Motion Planning by Anytime Incremental Lazy Bidirectional Heuristic Search"* ([arXiv](https://arxiv.org/abs/2612.18940)), with Y. Wang, S. Koenig and O. Salzman: two sampling-based motion planners, BLIT* and BRIT*, that search from the start and from the goal at once, with a guarantee that the two searches meet in the middle, and that find initial solutions earlier and converge faster than other sampling-based planners in our experiments.
 
 - Three new arXiv preprints on clustering 🎉 All three follow e-means, a recent mini-batch k-means algorithm, now part of the FAISS library, that reaches the error of standard k-means about ten times faster on large embedding datasets. One of its steps, called revival, periodically removes small clusters and reuses their centers to split large ones.
