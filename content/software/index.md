@@ -6,7 +6,7 @@ summary: "Open-source code from Eyal Weiss's research: planners, search algorith
 ShowToc: false
 ---
 
-**Refit** — The code for our new paper *Refit: LLM-Driven Adaptation of MAPF Algorithms to New Agent Models* (WoMAPF workshop at AAAI 2027), about using a large language model (LLM) to adapt multi-agent path finding (MAPF) algorithms to large agents of different sizes, is available [here](https://github.com/eyal-weiss/refit). It includes Refit, the three algorithm implementations it was applied to (PIBT, LaCAM, and a hybrid of prioritized planning and PIBT), the baselines, the results behind the paper's tables and figures, and every LLM request and response of the runs.
+**Refit** — The code for our new paper [*Refit: LLM-Driven Adaptation of MAPF Algorithms to New Agent Models*](https://arxiv.org/abs/2612.27557) (WoMAPF workshop at AAAI 2027), about using a large language model (LLM) to adapt multi-agent path finding (MAPF) algorithms to large agents of different sizes, is available [here](https://github.com/eyal-weiss/refit). It includes Refit, the three algorithm implementations it was applied to (PIBT, LaCAM, and a hybrid of prioritized planning and PIBT), the baselines, the results behind the paper's tables and figures, and every LLM request and response of the runs.
 
 **Multi-Stable Robot (MSR) Motion Planning** — The code for our new [arXiv paper](https://arxiv.org/abs/2612.03681), about motion planning for the Multi-Stable Robot (a snake-like robot built from bistable elements and driven by a single pneumatic actuator), is available [here](https://github.com/eyal-weiss/MSR_public). It includes C++ and Python planners, a GUI for visualization, and the experiment scripts and results for reproducing the paper.
 

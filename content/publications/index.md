@@ -55,7 +55,7 @@ H. Peer, **E. Weiss**, R. Alterovitz, O. Salzman — *IEEE Robotics and Automati
 
 ## Multi-Agent Systems
 
-Refit: LLM-Driven Adaptation of MAPF Algorithms to New Agent Models · [Code](https://github.com/eyal-weiss/refit)
+[Refit: LLM-Driven Adaptation of MAPF Algorithms to New Agent Models](https://arxiv.org/abs/2612.27557) · [Code](https://github.com/eyal-weiss/refit)
 **E. Weiss**, Y. Zhang, P. Huang, H. Jiang, J. Li — *WoMAPF Workshop, AAAI 2027 (to appear)*
 `multi-agent path finding` `large language models` `automated algorithm design`
 

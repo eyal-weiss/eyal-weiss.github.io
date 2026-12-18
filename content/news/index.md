@@ -8,7 +8,7 @@ ShowToc: false
 
 **News: announcements and ongoing projects**
 
-- Our paper *"Refit: LLM-Driven Adaptation of MAPF Algorithms to New Agent Models"* (with Y. Zhang, P. Huang, H. Jiang and J. Li) was accepted to the **[8th International Workshop on Multi-Agent Path Finding (WoMAPF)](https://wo-mapf.github.io/aaai27)** at AAAI 2027 🎉 Refit is a tool that automatically adapts MAPF algorithms to large-agent settings, using an evolutionary search loop over an LLM that repeatedly suggests informed algorithmic modifications based on progress measured on MAPF evaluations. The code is on [GitHub](https://github.com/eyal-weiss/refit).
+- Our paper *"Refit: LLM-Driven Adaptation of MAPF Algorithms to New Agent Models"* (with Y. Zhang, P. Huang, H. Jiang and J. Li) was accepted to the **[8th International Workshop on Multi-Agent Path Finding (WoMAPF)](https://wo-mapf.github.io/aaai27)** at AAAI 2027 🎉 Refit is a tool that automatically adapts MAPF algorithms to large-agent settings, using an evolutionary search loop over an LLM that repeatedly suggests informed algorithmic modifications based on progress measured on MAPF evaluations. The paper is on [arXiv](https://arxiv.org/abs/2612.27557) and the code is on [GitHub](https://github.com/eyal-weiss/refit).
 
 - New arXiv preprint 🎉 *"Asymptotically Optimal Sampling-Based Motion Planning by Anytime Incremental Lazy Bidirectional Heuristic Search"* ([arXiv](https://arxiv.org/abs/2612.18940)), with Y. Wang, S. Koenig and O. Salzman: two sampling-based motion planners, BLIT* and BRIT*, that search from the start and from the goal at once, with a guarantee that the two searches meet in the middle, and that find initial solutions earlier and converge faster than other sampling-based planners in our experiments.
 
